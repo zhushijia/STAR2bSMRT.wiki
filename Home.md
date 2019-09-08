@@ -20,11 +20,10 @@ SMRTER loads IPDs observed at each position in the native DNA, and compares thos
 ## 2. Load STAR2bSMRT dependent tools and R packages
 SMRTER depends on STARlong, STARshort, samtools, and bedtools. 
 ```{r}
-alias STARlong="/sc/orga/projects/schzrnas/sjzhu/bitbucket/STAR/STAR/source/STARlong"
-alias STAR="/sc/orga/projects/schzrnas/sjzhu/bitbucket/STARshort/STAR/source/STAR"
-export PATH=$PATH:
-export PATH=$PATH:
-export PATH=$PATH:
+export PATH=$PATH:/sc/orga/projects/schzrnas/sjzhu/bitbucket/STAR/STAR/source/
+export PATH=$PATH:/sc/orga/projects/schzrnas/sjzhu/bitbucket/STARshort/STAR/source/
+export PATH=$PATH:/hpc/packages/minerva-common/samtools/1.1/bin/
+export PATH=$PATH:/hpc/packages/minerva-common/BEDTools/2.27.1/bin/
 ```
 
 Open R console, and import the STAR2bSMRT dependent R packages. 
