@@ -2,7 +2,7 @@
 
 ## Contents
 1. [STAR2bSMRT dependent packages](https://github.com/zhushijia/STAR2bSMRT/wiki#1-load-star2bsmrt-dependent-tools-and-r-packages)
-1. [STAR2bSMRT input data](https://)
+1. [STAR2bSMRT input data](https://github.com/zhushijia/STAR2bSMRT/wiki#2-star2bsmrt-input-data)
 1. [STAR2bSMRT parameter setting](https://)
 
 
@@ -99,4 +99,3 @@ STAR2bSMRT_NRXN( genomeDir=genomeDir, genomeFasta=genomeFasta, LRphqv=LRphqv, LR
     
 ```
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
-
