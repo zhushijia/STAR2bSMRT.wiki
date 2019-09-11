@@ -35,7 +35,7 @@ STAR2bSMRT does not use the raw Isoseq reads (e.g. bax, bas, fastq files), but d
 * `flnc` the full-length non-chimeric reads which generally have 90-100% accuracy and high-quality isoforms
 * `nfl` the non-full-length reads, which can increase the power for correlation between long-read and short-read junction sites
 
-## 3. STAR2bSMRT parameters
+## 3. STAR2bSMRT parameter setting
 STAR2bSMRT aims to optimize the correlation between short-read junction sites and long-read junction sites, 
 by correcting long-read junction sites. Two parameters are crucial during the optimization: `thresSR` (the number of short reads which support the splicing junction sites) and `thresDis` (the tolerance distance between short read and long read-derived junction sites). The long read-derived junction would be corrected to the short read-derived junction, if more short reads than defined `thresSR` support that short read-derived junction, and the distance between long and short read junctions is shorter than the defined `thresDis`. STAR2bSMRT does grid searching for the best setting for those parameters by maximizing the correlation between short-read and long-read junction sites. More parameters are listed as followed:
 
