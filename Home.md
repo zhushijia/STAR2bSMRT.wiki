@@ -37,7 +37,9 @@ STAR2bSMRT does not use the raw Isoseq reads (e.g. bax, bas, fastq files), but d
 * `nfl` the non-full-length reads
 
 ## 3. STAR2bSMRT parameters
-SMRTER does not use the raw SMRTseq reads (e.g. bax, bas, fastq files), but directly take as input the output from [SMRTportal](http://www.pacb.com/products-and-services/analytical-software/smrt-analysis/), so as to save from the sequencing alignments and summary of basic information. Two types of files are used: `cmp.h5` and `modifications.csv`. The `cmp.h5` file is a PacBio alignment file containing alignments and IPD information, supplies the kinetic data used to perform modification detection; the `modifications.csv` file is a comma-separated file, containing various statistics for the results of modification detection. The detailed explanation of each column in the modifications.csv file refers to [kineticsTools](https://github.com/PacificBiosciences/kineticsTools/blob/master/doc/manual.rst). In our analysis, the modifications.csv file is required to at least have the following columns:   
+STAR2bSMRT aims to figure out the best parameters 
+
+ 
 1. `genomeDir` character value indicating the directory of STAR genome index for both STARlong and STARshort read mapping
 1. `genomeFasta` character value indicating the fasta file of genome reference
 1. `phqv` character value indicating the Isoseq polished high QV trascripts in fasta/fastq, where read counts for each transcript consensus should be saved in transcript names 
@@ -52,18 +54,13 @@ SMRTER does not use the raw SMRTseq reads (e.g. bax, bas, fastq files), but dire
 1. `outputDir` character value indicating the direcotry where results are saved.
 1. `fixedMatchedLS` boolean value indicating how often the distance is calculate betwen long read and short read-derived junction sites. If TRUE, only calculated once at the very beginning, which may save running time; otherwise, calculate repeatly after every long read correction. By default, FALSE.
 1. `fuzzyMatch` integer value indicating the distance for fuzzyMatch
-1. `chrom character value indicating the chromosome of interest. By default, STAR2bSMRT works on the whole genome. 
+1. `chrom` character value indicating the chromosome of interest. By default, STAR2bSMRT works on the whole genome. 
 1. `s` integeter value indicating the start position of the transcript of interest. This is useful for target Isoseq sequencing. 
 1. `e` integeter value indicating the end position of the transcript of interest. This is useful for target Isoseq sequencing. 
 1. `cores` integer value indicating the number of cores for parallel computing
 
+The testing datasets could be downloaded from the GEO GSE (NRXN1-alpha target short read Illumina RNAseq), and SRA P (NRXN1-alpha targeted long read Isoseq).
 
-To make it easier for the users to test the codes, we provide an illustrative SMRTseq dataset. It can be downloaded [here](https://www.dropbox.com/s/dnlfaauqfedluv7/Algae_scaffold_18.zip?dl=0) (1.04G). The original data respectively used 20 and 18 SMRT cells to sequence the native DNA and WGA of green algae genome. We take as illustrative example the reads mapped to the scaffold 18 (Chlamydomonas genome JGI Version 9.1). It includes the following datasets: 
-1. `Algae_scaffold_18.fasta` the reference sequence of green algae scaffold 18
-1. `nat_modifications.csv` the modifications.csv file of native DNA; 
-1. `nat_aligned_reads.cmp.h5` the cmp.h5 file of native DNA;
-1. `wga_modifications.csv` the modifications.csv file of WGA; 
-1. `wga_aligned_reads.cmp.h5` the cmp.h5 file of WGA.
 > [Back to above](https://github.com/zhushijia/SMRTER/wiki#contents)
 
 ## 4. Loading test data
