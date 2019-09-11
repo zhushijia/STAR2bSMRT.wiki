@@ -33,12 +33,12 @@ library( STAR2bSMRT )
 STAR2bSMRT does not use the raw Isoseq reads (e.g. bax, bas, fastq files), but directly take as input the output from [SMRTportal](http://www.pacb.com/products-and-services/analytical-software/smrt-analysis/), so as to save efforts from filtering, classifying, polishing, and clustering. Three types of output by SMRTportal (one or combinations) could be used for STAR2bSMRT in either fasta or fastq format:    
 * `phqv` the polished high-quality isoforms (phqv.fasta) which have >= 99% accuracy
 * `flnc` the full-length non-chimeric reads which generally have 90-100% accuracy and high-quality isoforms
-* `nfl` the non-full-length reads
+* `nfl` the non-full-length reads, which can increase the power for correlation between long-read and short-read junction sites
 
 ## 3. STAR2bSMRT parameters
-STAR2bSMRT aims to figure out the best parameters 
+STAR2bSMRT aims to optimize the correlation between short-read junction sites and long-read junction sites, 
+by correcting long-read junction sites. Two parameters are crucial during the optimization: `thresSR` (the number of short reads which support the splicing junction sites) and `thresDis` (the tolerance distance between short read and long read-derived junction sites). The long read-derived junction would be corrected to the short read-derived junction, if more short reads than defined `thresSR` support that short read-derived junction, and the distance between long and short read junctions is shorter than the defined `thresDis`. STAR2bSMRT does grid searching for the best setting for those parameters by maximizing the correlation between short-read and long-read junction sites. More parameters are listed as followed:
 
- 
 1. `genomeDir` character value indicating the directory of STAR genome index for both STARlong and STARshort read mapping
 1. `genomeFasta` character value indicating the fasta file of genome reference
 1. `phqv` character value indicating the Isoseq polished high QV trascripts in fasta/fastq, where read counts for each transcript consensus should be saved in transcript names 
@@ -49,7 +49,7 @@ STAR2bSMRT aims to figure out the best parameters
 1. `useSJout` boolean value indicating whether to use the STARshort generated SJ.out.tab for splicing junction. If FALSE, STAR2bSMRT infer the splicing junction from bam files. By default, FALSE.
 1. `adjustNCjunc` boolean value indicating whether to minimize the non-canonical junction sites. 
 1. `thresSR` a vector of integers indicating the searching range for the number of short reads which support the splicing junction sites.
-1. `thresDis` a vector of integers indicating the searching range for the tolerance distance between short read-derived splicing junction and long read-derived junction. STAR2bSMRT will correct the long read-derived junction to the short read-derived junction, if more short reads than defined thresSR support that short read-derived junction, and the distance between long and short read junctions is shorter than the defined thresDis.
+1. `thresDis` a vector of integers indicating the searching range for the tolerance distance between short read-derived splicing junction and long read-derived junction. 
 1. `outputDir` character value indicating the direcotry where results are saved.
 1. `fixedMatchedLS` boolean value indicating how often the distance is calculate betwen long read and short read-derived junction sites. If TRUE, only calculated once at the very beginning, which may save running time; otherwise, calculate repeatly after every long read correction. By default, FALSE.
 1. `fuzzyMatch` integer value indicating the distance for fuzzyMatch
