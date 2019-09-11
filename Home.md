@@ -30,13 +30,13 @@ library( STAR2bSMRT )
 ```
 > [Back to above](https://github.com/zhushijia/SMRTER/wiki#contents)
 
-## 1. STAR2bSMRT input
-STAR2bSMRT does not use the raw Isoseq reads (e.g. bax, bas, fastq files), but directly take as input the output from [SMRTportal](http://www.pacb.com/products-and-services/analytical-software/smrt-analysis/), so as to save efforts from filtering, classifying, polishing, and clustering. Three types of output by SMRTportal (one or combinations) could be used for STAR2bSMRT:   
+## 1. STAR2bSMRT input data
+STAR2bSMRT does not use the raw Isoseq reads (e.g. bax, bas, fastq files), but directly take as input the output from [SMRTportal](http://www.pacb.com/products-and-services/analytical-software/smrt-analysis/), so as to save efforts from filtering, classifying, polishing, and clustering. Three types of output by SMRTportal (one or combinations) could be used for STAR2bSMRT in either fasta or fastq format:    
 * `phqv` the polished high-quality isoforms (phqv.fasta) which have >= 99% accuracy
 * `flnc` the full-length non-chimeric reads which generally have 90-100% accuracy and high-quality isoforms
-* `fln` the non-full-length reads
+* `nfl` the non-full-length reads
 
-## 3. STAR2bSMRT input data
+## 3. STAR2bSMRT parameters
 SMRTER does not use the raw SMRTseq reads (e.g. bax, bas, fastq files), but directly take as input the output from [SMRTportal](http://www.pacb.com/products-and-services/analytical-software/smrt-analysis/), so as to save from the sequencing alignments and summary of basic information. Two types of files are used: `cmp.h5` and `modifications.csv`. The `cmp.h5` file is a PacBio alignment file containing alignments and IPD information, supplies the kinetic data used to perform modification detection; the `modifications.csv` file is a comma-separated file, containing various statistics for the results of modification detection. The detailed explanation of each column in the modifications.csv file refers to [kineticsTools](https://github.com/PacificBiosciences/kineticsTools/blob/master/doc/manual.rst). In our analysis, the modifications.csv file is required to at least have the following columns:   
 1. `refName`	 reference sequence ID of this observation
 1. `genomeDir` character value indicating the directory of STAR genome index for both STARlong and STARshort read mapping
