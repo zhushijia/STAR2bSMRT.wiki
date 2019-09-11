@@ -65,6 +65,8 @@ by correcting long-read junction sites. Two parameters are crucial during the op
 ## 4. Loading test data
 The testing datasets could be downloaded from the GEO GSE (NRXN1-alpha target short read Illumina RNAseq), and SRA P (NRXN1-alpha targeted long read Isoseq).
 
+Followed is one running example:
+
 ```{r}
 genomeDir="/hg19/genomeDir_1pass"       # STAR mapper genome index
 genomeFasta = "/hg19/hg19.fa".          # genome reference fasta file  
@@ -88,7 +90,7 @@ LRphqv="/Isoseq/2607/polished_high_qv_consensus_isoforms.fasta"
 SR1="/Illumina/2607/2607.R1.fastq.gz"
 SR2="/Illumina/2607/2607.R2.fastq.gz"
 
-# load STAR2bSMRT_NRXN
+# run STAR2bSMRT_NRXN, specially designed for NRXN1-alpha splicing isoform detection
 STAR2bSMRT_NRXN( genomeDir=genomeDir, genomeFasta=genomeFasta, LRphqv=LRphqv, LRflnc=NULL, LRnfl=NULL,
                  SR1=SR1, SR2=SR2, useSJout=useSJout,  adjustNCjunc=adjustNCjunc, 
                  thresSR=thresSR, thresDis=thresDis, outputDir=outputDir, 
