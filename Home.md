@@ -19,11 +19,11 @@ STAR2bSMRT does not use the raw Isoseq reads (e.g. bax, bas, fastq files), but d
 ## 2. Load STAR2bSMRT dependent tools and R packages
 SMRTER depends on STARlong, STARshort, samtools, and bedtools. 
 ```{r}
-STARlong_PATH="/sc/orga/projects/schzrnas/sjzhu/bitbucket/STAR/STAR/source/"
-STARshort_PATH="/sc/orga/projects/schzrnas/sjzhu/bitbucket/STARshort/STAR/source/"
-samtools_PATH="/hpc/packages/minerva-common/samtools/1.1/bin/"
-bedtools_PATH="/hpc/packages/minerva-common/BEDTools/2.27.1/bin/"
-kallisto_PATH="/hpc/packages/minerva-common/kallisto/0.45.0/kallisto_linux-v0.45.0/"
+STARlong_PATH="/STARlong/STAR/source/"
+STARshort_PATH="/STARshort/STAR/source/"
+samtools_PATH="/samtools/bin/"
+bedtools_PATH="/BEDTools/bin/"
+kallisto_PATH="/kallisto/bin/"
 export PATH=$PATH:$STARlong_PATH:$STARshort_PATH:$samtools_PATH:$bedtools_PATH:$kallisto_PATH
 ```
 
