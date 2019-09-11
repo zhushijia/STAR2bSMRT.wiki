@@ -59,30 +59,39 @@ STAR2bSMRT aims to figure out the best parameters
 1. `e` integeter value indicating the end position of the transcript of interest. This is useful for target Isoseq sequencing. 
 1. `cores` integer value indicating the number of cores for parallel computing
 
-The testing datasets could be downloaded from the GEO GSE (NRXN1-alpha target short read Illumina RNAseq), and SRA P (NRXN1-alpha targeted long read Isoseq).
+
 
 > [Back to above](https://github.com/zhushijia/SMRTER/wiki#contents)
 
 ## 4. Loading test data
-Users can first load the modifications.csv data and explore the format: 
+The testing datasets could be downloaded from the GEO GSE (NRXN1-alpha target short read Illumina RNAseq), and SRA P (NRXN1-alpha targeted long read Isoseq).
+
 ```{r}
-# check the help page of readSmrtCsv() function
-?readSmrtCsv
+genomeDir="/sc/orga/projects/schzrnas/sjzhu/Project/NRXN/data/IDPtest_ErinData/starShort/genomeDir_1pass"
+genomeFasta = "/hpc/users/xzhus01/schzrnas/sjzhu/RNAseq/Reference/hg19/reference/hg19.fa"
+chrom = "chr2"
+s = 50147488
+e = 51259537
+cores = 10
+thresSR=c(1:100) 
+thresDis=c(0:30)
+adjustNCjunc=TRUE
+fixedMatchedLS=FALSE
+useSJout=FALSE
+fuzzyMatch=100
+folder="/hpc/users/xzhus01/schzrnas/sjzhu/Project/NRXN/test/PackageReleaseResult2/"
+system( paste("mkdir -p",folder) )
 
-# load the modifications.csv file of native DNA
-nat <- readSmrtCsv( "nat_modifications.csv" )
-wga <- readSmrtCsv( "wga_modifications.csv"  )
-
-# filter the rows for only base 'A'
-natA <- subset( nat , base=='A' )
-wgaA <- subset( wga , base=='A' ) 
-
-# check the format of the modifications.csv file
-head(natA)
-head(wgaA)
-
-# load the reference
-scaffold_18 = readDNAStringSet( "Algae_scaffold_18.fasta" )
+LRphqv="/hpc/users/xzhus01/schzrnas/sjzhu/Project/NRXN/data/ToolCompare/LongReads/Smrtportal_24463_2607/polished_high_qv_consensus_isoforms.fasta"
+SR1="/hpc/users/xzhus01/schzrnas/sjzhu/Project/NRXN/data/MiSeq/KM1707142-R1-44416635-unzip/2607/2607.R1.fastq"
+SR2="/hpc/users/xzhus01/schzrnas/sjzhu/Project/NRXN/data/MiSeq/KM1707142-R1-44416635-unzip/2607/2607.R2.fastq"
+outputDir=paste0(folder,"Cont1_2607")
+STAR2bSMRT_NRXN( genomeDir=genomeDir, genomeFasta=genomeFasta, LRphqv=LRphqv, LRflnc=NULL, LRnfl=NULL,
+                 SR1=SR1, SR2=SR2, useSJout=useSJout,  adjustNCjunc=adjustNCjunc, 
+                 thresSR=thresSR, thresDis=thresDis, outputDir=outputDir, 
+                 fixedMatchedLS=fixedMatchedLS, fuzzyMatch=fuzzyMatch, 
+                 chrom=chrom , s=s , e=e , cores=cores )
+    
 ```
 > [Back to above](https://github.com/zhushijia/SMRTER/wiki#contents)
 
