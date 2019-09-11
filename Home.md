@@ -9,8 +9,8 @@
 > [Back to above](https://github.com/zhushijia/SMRTER/wiki#contents)
 
 
-## 2. Load STAR2bSMRT dependent tools and R packages
-SMRTER depends on STARlong, STARshort, samtools, and bedtools. 
+## 1. Load STAR2bSMRT dependent tools and R packages
+STAR2bSMRT depends on STARlong, STARshort, samtools, bedtools, and kallisto (optional). 
 ```{r}
 STARlong_PATH="/STARlong/STAR/source/"
 STARshort_PATH="/STARshort/STAR/source/"
@@ -29,7 +29,7 @@ library( STAR2bSMRT )
 ```
 > [Back to above](https://github.com/zhushijia/SMRTER/wiki#contents)
 
-## 1. STAR2bSMRT input data
+## 2. STAR2bSMRT input data
 STAR2bSMRT does not use the raw Isoseq reads (e.g. bax, bas, fastq files), but directly take as input the output from [SMRTportal](http://www.pacb.com/products-and-services/analytical-software/smrt-analysis/), so as to save efforts from filtering, classifying, polishing, and clustering. Three types of output by SMRTportal (one or combinations) could be used for STAR2bSMRT in either fasta or fastq format:    
 * `phqv` the polished high-quality isoforms (phqv.fasta) which have >= 99% accuracy
 * `flnc` the full-length non-chimeric reads which generally have 90-100% accuracy and high-quality isoforms
