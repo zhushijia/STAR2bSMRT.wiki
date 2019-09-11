@@ -67,23 +67,28 @@ The testing datasets could be downloaded from the GEO GSE (NRXN1-alpha target sh
 
 ```{r}
 genomeDir="/hg19/genomeDir_1pass"       # STAR mapper genome index
-genomeFasta = "/hg19/hg19.fa".          # STAR mapper genome index  
-chrom = "chr2"                          # STAR mapper genome index
-s = 50147488                            # STAR mapper genome index
-e = 51259537                            # STAR mapper genome index
-thresSR=c(1:100)                        # STAR mapper genome index 
-thresDis=c(0:30)                        # STAR mapper genome index
-adjustNCjunc=TRUE
-fixedMatchedLS=FALSE
-useSJout=FALSE
-fuzzyMatch=100
-folder="/NRXN1_alpha/"
-system( paste("mkdir -p",folder) )
+genomeFasta = "/hg19/hg19.fa".          # genome reference fasta file  
+chrom = "chr2"                          # NRXN1-alpha located chromosome
+s = 50147488                            # 
+e = 51259537                            # NRXN1-alpha rough genomic ranges (s, e), to cover reads falling in
+thresSR=c(1:100)                        # searching range of short read support 
+thresDis=c(0:30)                        # searching range of distance of short-read and long-read junctions
+adjustNCjunc=TRUE                       # to minimize the number of non-canonical junction sites
+fixedMatchedLS=FALSE                    # repeatedly update 
+useSJout=FALSE                          # 
+fuzzyMatch=100                          # allow fuzzy matching
+outputDir="/NRXN1_alpha/Cont1_2607"     # the output save directory 
+system( paste("mkdir -p", outputDir) )
 
+
+# the polished high-quality isoforms used as input
 LRphqv="/Isoseq/2607/polished_high_qv_consensus_isoforms.fasta"
-SR1="/Illumina/2607/2607.R1.fastq"
-SR2="/Illumina/2607/2607.R2.fastq"
-outputDir=paste0(folder,"Cont1_2607")
+
+# the paired-end short reads as input 
+SR1="/Illumina/2607/2607.R1.fastq.gz"
+SR2="/Illumina/2607/2607.R2.fastq.gz"
+
+# load STAR2bSMRT_NRXN
 STAR2bSMRT_NRXN( genomeDir=genomeDir, genomeFasta=genomeFasta, LRphqv=LRphqv, LRflnc=NULL, LRnfl=NULL,
                  SR1=SR1, SR2=SR2, useSJout=useSJout,  adjustNCjunc=adjustNCjunc, 
                  thresSR=thresSR, thresDis=thresDis, outputDir=outputDir, 
