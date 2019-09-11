@@ -1,7 +1,7 @@
 # STAR2bSMRT: STARlong and STARshort based Single Molecule Real Time Iso-Seq analysis
 
 ## Contents
-1. [STAR2bSMRT dependent packages](https://)
+1. [STAR2bSMRT dependent packages](https://github.com/zhushijia/STAR2bSMRT/wiki#1-load-star2bsmrt-dependent-tools-and-r-packages)
 1. [STAR2bSMRT input data](https://)
 1. [STAR2bSMRT parameter setting](https://)
 
