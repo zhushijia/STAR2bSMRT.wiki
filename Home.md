@@ -65,7 +65,7 @@ by correcting long-read junction sites. Two parameters are crucial during the op
 
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
-## 4. Loading test data
+## 4. Running example
 The testing datasets could be downloaded from the GEO GSE (NRXN1-alpha target short read Illumina RNAseq), and SRA P (NRXN1-alpha targeted long read Isoseq).
 
 Followed is one running example:
