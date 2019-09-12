@@ -78,7 +78,9 @@ The testing datasets could be downloaded from the GEO [GSE137127](https://www.nc
 Followed is one running example:
 
 ```{r}
+########################################################################
 ######## set required information for STAR2bSMRT
+########################################################################
 genomeDir="/hg19/genomeDir_1pass"       # STAR mapper genome index
 genomeFasta = "/hg19/hg19.fa"           # genome reference fasta file  
 chrom = "chr2"                          # NRXN1-alpha located chromosome
@@ -93,7 +95,7 @@ fuzzyMatch=100                          # allow fuzzy matching
 outputDir="/NRXN1_alpha/Cont1_2607"     # the output saving directory 
 system( paste("mkdir -p", outputDir) )
 
-
+########################################################################
 # the polished high-quality isoforms used as input
 LRphqv="/Isoseq/2607/polished_high_qv_consensus_isoforms.fasta"
 
@@ -101,7 +103,10 @@ LRphqv="/Isoseq/2607/polished_high_qv_consensus_isoforms.fasta"
 SR1="/Illumina/2607/2607.R1.fastq.gz"
 SR2="/Illumina/2607/2607.R2.fastq.gz"
 
-# run STAR2bSMRT_NRXN, specially designed for NRXN1-alpha splicing isoform detection
+########################################################################
+# run STAR2bSMRT_NRXN, specially designed for 
+# NRXN1-alpha splicing isoform detection
+########################################################################
 STAR2bSMRT_NRXN( genomeDir=genomeDir, genomeFasta=genomeFasta, LRphqv=LRphqv, LRflnc=NULL, LRnfl=NULL,
                  SR1=SR1, SR2=SR2, useSJout=useSJout,  adjustNCjunc=adjustNCjunc, 
                  thresSR=thresSR, thresDis=thresDis, outputDir=outputDir, 
