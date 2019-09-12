@@ -96,6 +96,8 @@ outputDir="/NRXN1_alpha/Cont1_2607"     # the output saving directory
 system( paste("mkdir -p", outputDir) )
 
 ########################################################################
+# The long read and short read input
+########################################################################
 # the polished high-quality isoforms used as input
 LRphqv="/Isoseq/2607/polished_high_qv_consensus_isoforms.fasta"
 
