@@ -18,6 +18,16 @@ kallisto_PATH="/kallisto/bin/"
 export PATH=$PATH:$STARlong_PATH:$STARshort_PATH:$samtools_PATH:$bedtools_PATH:$kallisto_PATH
 ```
 
+Build [STAR](https://github.com/alexdobin/STAR) mapping genome indexes: 
+```{r}
+STAR \
+--runThreadN NumberOfThreads \
+--runMode genomeGenerate \
+--genomeDir /path/to/genomeDir \
+--genomeFastaFiles /path/to/genome/fasta \
+--sjdbGTFfile /path/to/annotations.gtf
+```
+
 Open R console, and import the STAR2bSMRT dependent R packages. 
 ```{r}
 library( Biostrings )
