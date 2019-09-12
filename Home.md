@@ -18,7 +18,7 @@ kallisto_PATH="/kallisto/bin/"
 export PATH=$PATH:$STARlong_PATH:$STARshort_PATH:$samtools_PATH:$bedtools_PATH:$kallisto_PATH
 ```
 
-Build [STAR](https://github.com/alexdobin/STAR) mapping genome indexes: 
+Build genome indexes for both STARlong and STARshort, details see [STAR](https://github.com/alexdobin/STAR) : 
 ```{r}
 STAR \
 --runThreadN NumberOfThreads \
