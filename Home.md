@@ -72,7 +72,7 @@ Followed is one running example:
 
 ```{r}
 genomeDir="/hg19/genomeDir_1pass"       # STAR mapper genome index
-genomeFasta = "/hg19/hg19.fa".          # genome reference fasta file  
+genomeFasta = "/hg19/hg19.fa"           # genome reference fasta file  
 chrom = "chr2"                          # NRXN1-alpha located chromosome
 s = 50147488                            # 
 e = 51259537                            # NRXN1-alpha rough genomic ranges (s, e), to cover reads falling in
@@ -82,7 +82,7 @@ adjustNCjunc=TRUE                       # to minimize the number of non-canonica
 fixedMatchedLS=FALSE                    # repeatedly update 
 useSJout=FALSE                          # 
 fuzzyMatch=100                          # allow fuzzy matching
-outputDir="/NRXN1_alpha/Cont1_2607"     # the output save directory 
+outputDir="/NRXN1_alpha/Cont1_2607"     # the output saving directory 
 system( paste("mkdir -p", outputDir) )
 
 
