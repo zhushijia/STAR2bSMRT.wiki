@@ -6,8 +6,6 @@
 1. [STAR2bSMRT parameter setting](https://github.com/zhushijia/STAR2bSMRT/wiki#3-star2bsmrt-parameter-setting)
 1. [STAR2bSMRT running example](https://github.com/zhushijia/STAR2bSMRT/wiki#4-running-example)
 
-> [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
-
 
 ## 1. Load STAR2bSMRT dependent tools and R packages
 STAR2bSMRT depends on STARlong, STARshort, samtools, bedtools, and kallisto (optional). 
