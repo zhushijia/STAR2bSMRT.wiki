@@ -66,11 +66,12 @@ by correcting long-read junction sites. Two parameters are crucial during the op
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
 ## 4. Running example
-The testing datasets could be downloaded from the GEO GSE (NRXN1-alpha target short read Illumina RNAseq), and SRA P (NRXN1-alpha targeted long read Isoseq).
+The testing datasets could be downloaded from the GEO [GSE137127](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137127) (NRXN1-alpha target short read Illumina RNAseq), and SRA [PRJNA563972](https://www.ncbi.nlm.nih.gov/sra/PRJNA563972) (NRXN1-alpha targeted long read Isoseq).
 
 Followed is one running example:
 
 ```{r}
+######## set required information for STAR2bSMRT
 genomeDir="/hg19/genomeDir_1pass"       # STAR mapper genome index
 genomeFasta = "/hg19/hg19.fa"           # genome reference fasta file  
 chrom = "chr2"                          # NRXN1-alpha located chromosome
