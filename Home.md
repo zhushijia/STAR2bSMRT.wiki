@@ -19,7 +19,7 @@ These difference motivates the proposal of the novel long read RNAseq-specific c
 STAR2bSMRT has the following contributions:
 1) in addition to short reads, it also incorporates prior knowledge to perform long read correction: genome reference, and annotated junction sites (gtf file);
 2) it only corrects junction sites, largely saving efforts from correcting the whole sequence;
-3) it converts the question of sequence correction into that of statistical optimization, also enabling us to automatically select the best parameters. Two parameters are crucial during the optimization: thresSR (the number of short reads which support the splicing junction sites) and thresDis (the tolerance distance between short read and long read-derived junction sites). 
+3) it converts the question of sequence correction into that of statistical optimization, also enabling us to automatically select the best parameters. Two parameters are crucial during the optimization: thresDis (the tolerance distance between short read and long read-derived junction sites), and thresSR (the number of short reads which support the splicing junction sites). 
 
 ## 1. Load STAR2bSMRT dependent tools and R packages
 STAR2bSMRT depends on STARlong, STARshort, samtools, bedtools, and kallisto (optional). 
@@ -61,7 +61,7 @@ STAR2bSMRT does not use the raw Isoseq reads (e.g. bax, bas, fastq files), but d
 
 
 ## 3. STAR2bSMRT parameter setting
-STAR2bSMRT aims to optimize the correlation between the short-read junction site and long-read junction site, by only correcting the long-read junction site. Two parameters are crucial during the optimization: `thresSR` (the number of short reads which support the splicing junction sites) and `thresDis` (the tolerance distance between short read and long read-derived junction sites). The long read junction would be corrected to the short read junction, if more short reads than the defined `thresSR` support that short read junction, and the distance between long and short read junctions is shorter than the defined `thresDis`. STAR2bSMRT does grid searching for the best setting for those two parameters by maximizing the correlation between short-read and long-read junctions. More parameters are listed as followed:
+STAR2bSMRT aims to correct the long-read junction sites, via maximizing the correlation between the short-read junction site and long-read junction site. Two parameters are crucial during the optimization: `thresSR` (the number of short reads which support the splicing junction sites) and `thresDis` (the tolerance distance between short read and long read-derived junction sites). The long read junction would be corrected to the short read junction, if the distance between the long and short read junctions is shorter than the defined `thresDis`, and that short read junction is supported by more short reads than the defined `thresSR`. STAR2bSMRT does grid searching for the best settings for those two parameters by maximizing the correlation between short-read and long-read junctions. More parameters are listed as followed:
 
 1. `genomeDir` character value indicating the directory of STAR genome index for both STARlong and STARshort read mapping
 1. `genomeFasta` character value indicating the fasta file of genome reference
