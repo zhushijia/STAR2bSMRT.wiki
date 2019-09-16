@@ -12,7 +12,7 @@ STAR2bSMRT is a novel hybrid sequencing-based alternative splicing identificatio
 The long read RNAseq differs from the long read DNAseq from three folds: 
 1) as opposed to the primary application of DNAseq, such as the do novo genome assebmly, the RNAseq-based splicing isoform identification often has the pre-built genome reference, which can serve as the great prior knowledge for both read alignment and correction; 
 2) for the genome assembly, every base in the DNAseq is indispensable, while only the very small profortion of splicing junction sites in the RNAseq reads act the essential role in the splicing isoform identification; 
-3) the RNAseq reads demonstrate variational coverages across the genome in response to different gene expression and alternative splicing. 
+3) different from the DNAseq, the RNAseq reads demonstrate variational coverages across the genome in response to different gene expression and alternative splicing. 
 
 These difference motivates the proposal of the novel long read RNAseq-specific correction method, STAR2bSMRT. Given the matched hybrid-sequencing, STAR2bSMRT first aligns both long and short reads to the genome, obtaining the approximate splicing junctions; next, differing from corretion of the whole long read suquence, STAR2bSMRT only corrects those long read junction sites, via maximizing the correlation between the long and short read junctions. 
 
