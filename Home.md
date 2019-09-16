@@ -10,7 +10,7 @@
 STAR2bSMRT is a novel hybrid sequencing-based alternative splicing identification method, which is specially tailored for long read RNAseq correction. 
 
 The long read RNAseq differs from the long read DNAseq from three folds: 
-1) as opposed to such primary application of DNAseq as the do novo genome assebmly, the RANseq-based splicing isoform identification often has the pre-built genome reference, which serves as the great prior knowledge for both read alignment and correction; 
+1) as opposed to the primary application of DNAseq, such as the do novo genome assebmly, the RANseq-based splicing isoform identification often has the pre-built genome reference, which can serve as the great prior knowledge for both read alignment and correction; 
 2) among all sequences of the RNAseq reads, the very small profortion of splicing junction sites act the dominant role in splicing isoform identification; 
 3) the RNAseq reads demonstrate variational coverages across the genome in response to different gene expression and alternative splicing. 
 
