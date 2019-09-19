@@ -95,7 +95,7 @@ Followed is one running example:
 ########################################################################
 ######## set required information for STAR2bSMRT
 ########################################################################
-genomeDir="/hg19/genomeDir_1pass"       # STAR mapper genome index
+genomeDir="/hg19/genomeDir"             # STAR mapper genome index
 genomeFasta = "/hg19/hg19.fa"           # genome reference fasta file  
 chrom = "chr2"                          # NRXN1-alpha located chromosome
 s = 50147488                            # 
