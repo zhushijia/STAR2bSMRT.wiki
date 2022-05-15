@@ -2,7 +2,7 @@
 
 ## Contents
 1. [STAR2bSMRT dependent packages](https://github.com/zhushijia/STAR2bSMRT/wiki#1-load-star2bsmrt-dependent-tools-and-r-packages)
-1. [STAR2bSMRT input data](https://github.com/zhushijia/STAR2bSMRT/wiki#2-star2bsmrt-isoseq-long-read-input)
+1. [STAR2bSMRT input data](https://github.com/zhushijia/STAR2bSMRT/wiki#2-star2bsmrt-input-data)
 1. [STAR2bSMRT parameter setting](https://github.com/zhushijia/STAR2bSMRT/wiki#3-star2bsmrt-parameter-setting)
 1. [STAR2bSMRT running example](https://github.com/zhushijia/STAR2bSMRT/wiki#4-running-example)
 
