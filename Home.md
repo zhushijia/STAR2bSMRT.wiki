@@ -51,11 +51,12 @@ library( STAR2bSMRT )
 ```
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
-## 2. STAR2bSMRT Isoseq long read input
-STAR2bSMRT does not use the raw Isoseq reads (e.g. bax, bas, fastq files), but directly take as input the output from [SMRTportal](http://www.pacb.com/products-and-services/analytical-software/smrt-analysis/), so as to save efforts from Isoseq read filtering, classifying, polishing, and clustering. Three types of output by SMRTportal (one or combinations) could be used for STAR2bSMRT in either fasta or fastq format:    
-* `phqv` the polished high-quality isoforms (phqv.fasta) which have >= 99% accuracy
-* `flnc` the full-length non-chimeric reads which generally have 90-100% accuracy and high-quality isoforms
-* `nfl` the non-full-length reads, which can increase the power of correlation between long-read and short-read junction sites
+## 2. STIE input data
+STIE takes the followings as input:  
+* `nuclear morphology` the nuclear morphological features of nuclei
+* `nuclear coordinates` the spatial coordinates of nuclei
+* `spot-level gene expression` the gene expression on spots
+* `cell-type transcriptomic signature` the cell-type signature derived from scRNA-seq data
 
 > [Back to above](https://github.com/zhushijia/STAR2bSMRT/wiki#contents)
 
